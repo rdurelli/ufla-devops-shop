@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/veronicarsfranca/ufla-devops-shop.git
-    targetRevision: checkpoint-02
+    targetRevision: atividade-12
     path: charts/ufla-shop
     helm:
       releaseName: ufla-shop

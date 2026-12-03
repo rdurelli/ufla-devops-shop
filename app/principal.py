@@ -32,6 +32,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from prometheus_fastapi_instrumentator import Instrumentator
 from pydantic import BaseModel, Field
 
 from app import config
@@ -70,6 +71,13 @@ api = FastAPI(
     description="Loja didática da disciplina DevOps na Prática (DCC/UFLA).",
     lifespan=ciclo_de_vida,
 )
+
+
+Instrumentator(
+    should_group_status_codes=False,
+    should_ignore_untemplated=True,
+    excluded_handlers=["/metrics"],
+).instrument(api).expose(api, include_in_schema=False)
 
 
 # ------------------------------------------------------------------ modelos

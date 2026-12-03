@@ -173,3 +173,11 @@ A aplicação é empacotada no chart `charts/ufla-shop`; os recursos do app não
 Staging usa uma réplica e limites menores (`100m` CPU / `128Mi` memória solicitados, até `500m` / `256Mi`) para validar alterações com baixo consumo. Produção usa três réplicas e recursos maiores (`250m` / `256Mi` solicitados, até `1` CPU / `512Mi`) para aumentar capacidade e tolerância à falha de um pod. Ambos usam a mesma imagem versionada `1.0.0`, o mesmo Service `ClusterIP` e probes de saúde; assim, a diferença entre ambientes é de capacidade, não de código.
 
 O chart contém somente um recurso `SealedSecret`; os arquivos `values-staging.yaml` e `values-prod.yaml` guardam ciphertexts vinculados aos respectivos nomes e namespaces. O valor aleatório usado na demonstração não é gravado em texto claro no repositório.
+
+## Atividade 12 — observabilidade
+
+A API expõe `/metrics` usando `prometheus-fastapi-instrumentator==8.1.0`. `http_requests_total` inclui método, rota FastAPI parametrizada e status HTTP exato; `http_request_duration_seconds` é um histogram de latência. Rotas não templated são ignoradas e `/metrics` é excluído da própria contagem, evitando IDs/query strings como labels.
+
+O chart oferece `ServiceMonitor` por ambiente e `PrometheusRule` para taxa de respostas 5xx superior a 2%, sustentada por `for: 1m`, severidade `warning` e anotação com link para `docs/runbook-atividade-12.md`. O dashboard Grafana é provisionado no ambiente prod e mostra tráfego, erro 5xx, p95 e CPU, além de duas séries temporais (tráfego por rota/status e percentis de latência).
+
+Instalação do stack, promoção GitOps, simulação e captura de evidências estão em `docs/atividade-12-passo-a-passo.md`. Não altere os valores selados de staging/prod ao atualizar tags de imagem.

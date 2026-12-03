@@ -1,0 +1,12 @@
+{{- if eq .Release.Namespace "ufla-shop-prod" }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ufla-shop-golden-signals
+  namespace: {{ .Release.Namespace }}
+  labels:
+    grafana_dashboard: "1"
+data:
+  ufla-shop-golden-signals.json: |-
+{{ .Files.Get "dashboards/ufla-shop-golden-signals.json" | indent 4 }}
+{{- end }}
