@@ -1,4 +1,5 @@
 # ufla-devops-shop
+[![CI](https://github.com/veronicarsfranca/ufla-devops-shop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/veronicarsfranca/ufla-devops-shop/actions/workflows/ci.yml)
 
 Repositório da turma de **DevOps na Prática** — DCC / UFLA.
 
