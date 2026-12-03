@@ -1,0 +1,8 @@
+[Unit]
+Description=Backup PostgreSQL da ufla-devops-shop
+After=postgresql.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/ufla-shop.env
+ExecStart=/opt/ufla-shop/scripts/backup.sh
