@@ -24,3 +24,4 @@ Sistema detectado: wsl
 Ambiente pronto. Bom semestre!
 
 Próximo passo: crie o arquivo alunos/<seu-usuario>.md e abra o Pull Request.
+
