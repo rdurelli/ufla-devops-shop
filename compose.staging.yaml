@@ -1,0 +1,17 @@
+services:
+  api:
+    image: ${STAGING_IMAGE:?Defina STAGING_IMAGE}
+    pull_policy: never
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).read()
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
