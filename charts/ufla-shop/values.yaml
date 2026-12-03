@@ -1,0 +1,6 @@
+# Configuração de observabilidade da Atividade 12.
+monitoring:
+  serviceMonitor:
+    enabled: true
+  alert:
+    enabled: true

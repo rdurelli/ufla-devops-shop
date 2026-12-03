@@ -1,0 +1,18 @@
+replicaCount: 1
+image:
+  repository: ghcr.io/veronicarsfranca/ufla-shop
+  tag: sha-45e081d
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+sealedSecret:
+  encryptedDemoToken: "AgAIo4cKYSdjJoLcwEpry9yFwajXEMKRjAyTwgfgXVN7u18b161QYT9fSiiwb3L2IcBUJo9Z/g+qUOyD7ad5VY62vNMAsUphoNux7Gm6hq5gNOwXinGFV8MFQ7biMgw5HSOG+hb81DkBgYpHSCm/3N23A8jS8tyAZdEsdroqUEAuI64pmEeqsYy+5oBoZ5DtdAEs073UfpXrVwtA1vqDsh5TDrYMg+nmEVfB0t8SC5vtZ/UwjJyprYqy4tHWBu/hpwQdsb8NrORqJGRognxl/6NAQBflalAHQdU+hAHZfgUhuXEKBhYw4CJdT+VA6e+2oHc/Rh+Pscal9xXaDBNuc1JYlG32pXYoN+cv81xsDBMa/FeZL+TEjso8j4CSn8qAeVkSExef8liBIXzC/YscmPMe6DlNkKNXBnb431mOvsBqOspe8KBAkOvt5vmE14dsp0yeucm282Q1/xmaTVXdAkqQ1BrwaGHHj45QpEE9WOnW7NwcIhdTVLAMEXcslT0w4lj4N9jqXIGKeuJDkwCFKwNTYDdIT1TNbUDLyRsQjs1OPGfCB17GJX2Ewq64iyw4OS++28AnrJ4DvHaiaTYfqUWQUZtQzWl4uUmWb+31FsZ6yKECZv7eoZgmlgjfskMlo3s/9YNDh+EpVoVn+oZBtT1VN2jLuEVf/Uplfp8Cw/Yg6DdD1+FRbiKYRb4Y845kayPTD8wV0U5o+CNgnstFbqx1Bd3eYm00KdJUJLnoD+NoR4t2GVVQWbCHlsDuvsgfy4XCn2NDsRgmpV+gov8uU8Y3"
