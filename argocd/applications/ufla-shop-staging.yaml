@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ufla-shop-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/veronicarsfranca/ufla-devops-shop.git
+    targetRevision: deploy/staging
+    path: charts/ufla-shop
+    helm:
+      releaseName: ufla-shop
+      valueFiles:
+        - values-staging.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ufla-shop-staging
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

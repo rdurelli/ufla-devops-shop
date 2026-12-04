@@ -1,0 +1,29 @@
+{{- if .Values.monitoring.alert.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ufla-shop-http-alerts
+  namespace: {{ .Release.Namespace }}
+  labels:
+    release: kube-prometheus-stack
+    app.kubernetes.io/name: ufla-shop
+spec:
+  groups:
+    - name: ufla-shop.http
+      rules:
+        - alert: UflaShopHigh5xxRate
+          expr: |
+            (
+              sum(rate(http_requests_total{environment="{{ .Release.Namespace }}",status=~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(http_requests_total{environment="{{ .Release.Namespace }}"}[5m])), 0.001)
+            ) > 0.02
+          for: 1m
+          labels:
+            severity: warning
+            environment: {{ .Release.Namespace | quote }}
+          annotations:
+            summary: Taxa de respostas 5xx acima de 2% na ufla-shop
+            description: "A fração de respostas HTTP 5xx superou 2% por pelo menos 1 minuto no ambiente {{ .Release.Namespace }}."
+            runbook_url: https://github.com/veronicarsfranca/ufla-devops-shop/blob/atividade-12/docs/runbook-atividade-12.md
+{{- end }}

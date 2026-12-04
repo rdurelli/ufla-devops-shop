@@ -1,4 +1,5 @@
 # ufla-devops-shop
+[![CI](https://github.com/veronicarsfranca/ufla-devops-shop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/veronicarsfranca/ufla-devops-shop/actions/workflows/ci.yml)
 
 Repositório da turma de **DevOps na Prática** — DCC / UFLA.
 
@@ -164,3 +165,27 @@ Esta é a mesma estrutura de um bom *issue* e de um bom *postmortem*.
 Permitido e incentivado. Em contrapartida, você deve ser capaz de explicar
 qualquer linha entregue: a arguição final pergunta o *porquê* das decisões, não
 a sintaxe.
+
+## Checkpoint 2 — GitOps com Helm e ArgoCD
+
+A aplicação é empacotada no chart `charts/ufla-shop`; os recursos do app não são mantidos como manifests Kubernetes soltos. As Applications `ufla-shop-staging` e `ufla-shop-prod` observam a branch `checkpoint-02`, cada uma usando seu próprio arquivo de values, e habilitam sincronização automática, poda de recursos removidos e autocorreção de drift.
+
+Staging usa uma réplica e limites menores (`100m` CPU / `128Mi` memória solicitados, até `500m` / `256Mi`) para validar alterações com baixo consumo. Produção usa três réplicas e recursos maiores (`250m` / `256Mi` solicitados, até `1` CPU / `512Mi`) para aumentar capacidade e tolerância à falha de um pod. Ambos usam a mesma imagem versionada `1.0.0`, o mesmo Service `ClusterIP` e probes de saúde; assim, a diferença entre ambientes é de capacidade, não de código.
+
+O chart contém somente um recurso `SealedSecret`; os arquivos `values-staging.yaml` e `values-prod.yaml` guardam ciphertexts vinculados aos respectivos nomes e namespaces. O valor aleatório usado na demonstração não é gravado em texto claro no repositório.
+
+## Atividade 12 — observabilidade
+
+A API expõe `/metrics` usando `prometheus-fastapi-instrumentator==8.1.0`. `http_requests_total` inclui método, rota FastAPI parametrizada e status HTTP exato; `http_request_duration_seconds` é um histogram de latência. Rotas não templated são ignoradas e `/metrics` é excluído da própria contagem, evitando IDs/query strings como labels.
+
+O chart oferece `ServiceMonitor` por ambiente e `PrometheusRule` para taxa de respostas 5xx superior a 2%, sustentada por `for: 1m`, severidade `warning` e anotação com link para `docs/runbook-atividade-12.md`. O dashboard Grafana é provisionado no ambiente prod e mostra tráfego, erro 5xx, p95 e CPU, além de duas séries temporais (tráfego por rota/status e percentis de latência).
+
+Instalação do stack, promoção GitOps, simulação e captura de evidências estão em `docs/atividade-12-passo-a-passo.md`. Não altere os valores selados de staging/prod ao atualizar tags de imagem.
+
+## Atividade 13 — Terraform local
+
+A stack local é declarada em `terraform/`: uma rede e um volume Docker, além dos containers da API, PostgreSQL e Redis. O módulo `terraform/modules/container` é reutilizado para os três containers. Variáveis validam ambiente, portas, tag de imagem e tamanho mínimo da senha. Outputs mostram URLs locais da API, health check, PostgreSQL e Redis.
+
+A senha do PostgreSQL vem de `TF_VAR_db_password`, digitada localmente sem eco ou injetada pelo gerenciador de segredos do ambiente de execução. Não existe senha real no código. A senha sensível pode constar no state Terraform local; por isso o `.gitignore` exclui `*.tfstate`, `*.tfvars` e `.terraform/`, e nenhum desses arquivos deve ser versionado. O workflow do PR usa valor fictício descartável, faz apenas plan e publica o resultado como comentário.
+
+O roteiro de execução, CI e evidência de destruição/recriação está em `docs/atividade-13.md`.
