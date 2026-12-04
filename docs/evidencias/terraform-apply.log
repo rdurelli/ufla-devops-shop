@@ -1,0 +1,273 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # docker_network.app[0m will be created
+[0m  [32m+[0m[0m resource "docker_network" "app" {
+      [32m+[0m[0m driver      = (known after apply)
+      [32m+[0m[0m id          = (known after apply)
+      [32m+[0m[0m internal    = (known after apply)
+      [32m+[0m[0m ipam_driver = "default"
+      [32m+[0m[0m name        = "ufla-shop-dev-network"
+      [32m+[0m[0m options     = (known after apply)
+      [32m+[0m[0m scope       = (known after apply)
+
+      [32m+[0m[0m ipam_config (known after apply)
+    }
+
+[1m  # docker_volume.postgres_data[0m will be created
+[0m  [32m+[0m[0m resource "docker_volume" "postgres_data" {
+      [32m+[0m[0m driver     = (known after apply)
+      [32m+[0m[0m id         = (known after apply)
+      [32m+[0m[0m mountpoint = (known after apply)
+      [32m+[0m[0m name       = "ufla-shop-dev-postgres-data"
+    }
+
+[1m  # module.application.docker_container.this[0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "this" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (sensitive value)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = (known after apply)
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m memory_reservation                          = 0
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "ufla-shop-dev-api"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m platform                                    = (known after apply)
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "unless-stopped"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck (known after apply)
+
+      [32m+[0m[0m labels (known after apply)
+
+      [32m+[0m[0m networks_advanced {
+          [32m+[0m[0m aliases        = [
+              [32m+[0m[0m "api",
+            ]
+          [32m+[0m[0m driver_opts    = []
+          [32m+[0m[0m link_local_ips = []
+          [32m+[0m[0m name           = "ufla-shop-dev-network"
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+
+      [32m+[0m[0m ports {
+          [32m+[0m[0m external = 8080
+          [32m+[0m[0m internal = 8000
+          [32m+[0m[0m ip       = "127.0.0.1"
+          [32m+[0m[0m protocol = "tcp"
+        }
+    }
+
+[1m  # module.application.docker_image.this[0m will be created
+[0m  [32m+[0m[0m resource "docker_image" "this" {
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m image_id     = (known after apply)
+      [32m+[0m[0m keep_locally = true
+      [32m+[0m[0m name         = "ghcr.io/veronicarsfranca/ufla-shop:1.0.0"
+      [32m+[0m[0m repo_digest  = (known after apply)
+    }
+
+[1m  # module.cache.docker_container.this[0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "this" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (sensitive value)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = (known after apply)
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m memory_reservation                          = 0
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "ufla-shop-dev-cache"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m platform                                    = (known after apply)
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "unless-stopped"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck (known after apply)
+
+      [32m+[0m[0m labels (known after apply)
+
+      [32m+[0m[0m networks_advanced {
+          [32m+[0m[0m aliases        = [
+              [32m+[0m[0m "cache",
+            ]
+          [32m+[0m[0m driver_opts    = []
+          [32m+[0m[0m link_local_ips = []
+          [32m+[0m[0m name           = "ufla-shop-dev-network"
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+
+      [32m+[0m[0m ports {
+          [32m+[0m[0m external = 6380
+          [32m+[0m[0m internal = 6379
+          [32m+[0m[0m ip       = "127.0.0.1"
+          [32m+[0m[0m protocol = "tcp"
+        }
+    }
+
+[1m  # module.cache.docker_image.this[0m will be created
+[0m  [32m+[0m[0m resource "docker_image" "this" {
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m image_id     = (known after apply)
+      [32m+[0m[0m keep_locally = true
+      [32m+[0m[0m name         = "redis:7-alpine"
+      [32m+[0m[0m repo_digest  = (known after apply)
+    }
+
+[1m  # module.database.docker_container.this[0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "this" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (sensitive value)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = (known after apply)
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m memory_reservation                          = 0
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "ufla-shop-dev-db"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m platform                                    = (known after apply)
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "unless-stopped"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck (known after apply)
+
+      [32m+[0m[0m labels (known after apply)
+
+      [32m+[0m[0m mounts {
+          [32m+[0m[0m source = "ufla-shop-dev-postgres-data"
+          [32m+[0m[0m target = "/var/lib/postgresql/data"
+          [32m+[0m[0m type   = "volume"
+        }
+
+      [32m+[0m[0m networks_advanced {
+          [32m+[0m[0m aliases        = [
+              [32m+[0m[0m "db",
+            ]
+          [32m+[0m[0m driver_opts    = []
+          [32m+[0m[0m link_local_ips = []
+          [32m+[0m[0m name           = "ufla-shop-dev-network"
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+
+      [32m+[0m[0m ports {
+          [32m+[0m[0m external = 5433
+          [32m+[0m[0m internal = 5432
+          [32m+[0m[0m ip       = "127.0.0.1"
+          [32m+[0m[0m protocol = "tcp"
+        }
+    }
+
+[1m  # module.database.docker_image.this[0m will be created
+[0m  [32m+[0m[0m resource "docker_image" "this" {
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m image_id     = (known after apply)
+      [32m+[0m[0m keep_locally = true
+      [32m+[0m[0m name         = "postgres:16-alpine"
+      [32m+[0m[0m repo_digest  = (known after apply)
+    }
+
+[1mPlan:[0m [0m8 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  [32m+[0m[0m app_url            = "http://localhost:8080"
+  [32m+[0m[0m database_url_local = "postgresql://postgres:<senha-local>@localhost:5433/loja"
+  [32m+[0m[0m health_url         = "http://localhost:8080/health"
+  [32m+[0m[0m redis_url_local    = "redis://localhost:6380/0"
+[0m[1mdocker_volume.postgres_data: Creating...[0m[0m
+[0m[1mdocker_network.app: Creating...[0m[0m
+[0m[1mmodule.cache.docker_image.this: Creating...[0m[0m
+[0m[1mmodule.database.docker_image.this: Creating...[0m[0m
+[0m[1mdocker_volume.postgres_data: Creation complete after 0s [id=ufla-shop-dev-postgres-data][0m
+[0m[1mmodule.cache.docker_image.this: Creation complete after 0s [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine][0m
+[0m[1mmodule.database.docker_image.this: Creation complete after 0s [id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine][0m
+[0m[1mdocker_network.app: Creation complete after 2s [id=16b71d043f5020289e5c04ae9231736f92b1bbf91d90396da9892d76aa0967bf][0m
+[0m[1mmodule.cache.docker_container.this: Creating...[0m[0m
+[0m[1mmodule.database.docker_container.this: Creating...[0m[0m
+[0m[1mmodule.cache.docker_container.this: Creation complete after 1s [id=59b5edefa4d538e3dafa24d0ad668a509e1c38709fe35c951a1b83f14ba3584f][0m
+[0m[1mmodule.database.docker_container.this: Creation complete after 1s [id=bc90ae5b2d8f1de3140e2e06e36ad53c334c15e31c15abffb1c5dfc311e21eb4][0m
+[0m[1mmodule.application.docker_image.this: Creating...[0m[0m
+[0m[1mmodule.application.docker_image.this: Creation complete after 0s [id=sha256:da698888c37581595bf3478abf1355925c8225f42495cca0e1ee6299b83c0e37ghcr.io/veronicarsfranca/ufla-shop:1.0.0][0m
+[0m[1mmodule.application.docker_container.this: Creating...[0m[0m
+[0m[1mmodule.application.docker_container.this: Creation complete after 0s [id=672b6ae39fa3b1aa1789e459ebd09bb0f8e4ee906c9808b547d5ca36ca74558a][0m
+[0m[1m[32m
+Apply complete! Resources: 8 added, 0 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0mapp_url = "http://localhost:8080"
+database_url_local = "postgresql://postgres:<senha-local>@localhost:5433/loja"
+health_url = "http://localhost:8080/health"
+redis_url_local = "redis://localhost:6380/0"
