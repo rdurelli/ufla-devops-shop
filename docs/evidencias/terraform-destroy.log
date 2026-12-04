@@ -1,0 +1,379 @@
+[0m[1mdocker_volume.postgres_data: Refreshing state... [id=ufla-shop-dev-postgres-data][0m
+[0m[1mmodule.database.docker_image.this: Refreshing state... [id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine][0m
+[0m[1mmodule.cache.docker_image.this: Refreshing state... [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine][0m
+[0m[1mdocker_network.app: Refreshing state... [id=e5058c08131d3a819fc24fdb81f7e7008e243ce7edc5a9620978f857514acf21][0m
+[0m[1mmodule.cache.docker_container.this: Refreshing state... [id=9717762359b94cdf96d4ad2ec9d60a2081ccc87cdd65b518c89888ed2a026bb5][0m
+[0m[1mmodule.database.docker_container.this: Refreshing state... [id=c26f2dd308727882b3b79b195270444d545ee7b8e4efd17a140f1c0790989862][0m
+[0m[1mmodule.application.docker_image.this: Refreshing state... [id=sha256:da698888c37581595bf3478abf1355925c8225f42495cca0e1ee6299b83c0e37ghcr.io/veronicarsfranca/ufla-shop:1.0.0][0m
+[0m[1mmodule.application.docker_container.this: Refreshing state... [id=3c247bf53639e3eeb6f053b66be23d5c24057eb118d1f55a55c4453ddebb34f5][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # docker_network.app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "docker_network" "app" {
+      [31m-[0m[0m attachable   = false [90m-> null[0m[0m
+      [31m-[0m[0m driver       = "bridge" [90m-> null[0m[0m
+      [31m-[0m[0m id           = "e5058c08131d3a819fc24fdb81f7e7008e243ce7edc5a9620978f857514acf21" [90m-> null[0m[0m
+      [31m-[0m[0m ingress      = false [90m-> null[0m[0m
+      [31m-[0m[0m internal     = false [90m-> null[0m[0m
+      [31m-[0m[0m ipam_driver  = "default" [90m-> null[0m[0m
+      [31m-[0m[0m ipam_options = {} [90m-> null[0m[0m
+      [31m-[0m[0m ipv6         = false [90m-> null[0m[0m
+      [31m-[0m[0m name         = "ufla-shop-dev-network" [90m-> null[0m[0m
+      [31m-[0m[0m options      = {
+          [31m-[0m[0m "com.docker.network.enable_ipv4" = "true"
+          [31m-[0m[0m "com.docker.network.enable_ipv6" = "false"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m scope        = "local" [90m-> null[0m[0m
+
+      [31m-[0m[0m ipam_config {
+          [31m-[0m[0m aux_address = {} [90m-> null[0m[0m
+          [31m-[0m[0m gateway     = "172.20.0.1" [90m-> null[0m[0m
+          [31m-[0m[0m subnet      = "172.20.0.0/16" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # docker_volume.postgres_data[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "docker_volume" "postgres_data" {
+      [31m-[0m[0m driver      = "local" [90m-> null[0m[0m
+      [31m-[0m[0m driver_opts = {} [90m-> null[0m[0m
+      [31m-[0m[0m id          = "ufla-shop-dev-postgres-data" [90m-> null[0m[0m
+      [31m-[0m[0m mountpoint  = "/var/lib/docker/volumes/ufla-shop-dev-postgres-data/_data" [90m-> null[0m[0m
+      [31m-[0m[0m name        = "ufla-shop-dev-postgres-data" [90m-> null[0m[0m
+    }
+
+[1m  # module.application.docker_container.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "docker_container" "this" {
+      [31m-[0m[0m attach                                      = false [90m-> null[0m[0m
+      [31m-[0m[0m command                                     = [
+          [31m-[0m[0m "uvicorn",
+          [31m-[0m[0m "app:api",
+          [31m-[0m[0m "--host",
+          [31m-[0m[0m "0.0.0.0",
+          [31m-[0m[0m "--port",
+          [31m-[0m[0m "8000",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m container_read_refresh_timeout_milliseconds = 15000 [90m-> null[0m[0m
+      [31m-[0m[0m cpu_shares                                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m device_cgroup_rules                         = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns                                         = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns_opts                                    = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns_search                                  = [] [90m-> null[0m[0m
+      [31m-[0m[0m entrypoint                                  = [] [90m-> null[0m[0m
+      [31m-[0m[0m env                                         = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m group_add                                   = [] [90m-> null[0m[0m
+      [31m-[0m[0m hostname                                    = "3c247bf53639" [90m-> null[0m[0m
+      [31m-[0m[0m id                                          = "3c247bf53639e3eeb6f053b66be23d5c24057eb118d1f55a55c4453ddebb34f5" [90m-> null[0m[0m
+      [31m-[0m[0m image                                       = "sha256:da698888c37581595bf3478abf1355925c8225f42495cca0e1ee6299b83c0e37" [90m-> null[0m[0m
+      [31m-[0m[0m init                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m ipc_mode                                    = "private" [90m-> null[0m[0m
+      [31m-[0m[0m log_driver                                  = "local" [90m-> null[0m[0m
+      [31m-[0m[0m log_opts                                    = {} [90m-> null[0m[0m
+      [31m-[0m[0m logs                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m max_retry_count                             = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory                                      = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory_reservation                          = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory_swap                                 = 0 [90m-> null[0m[0m
+      [31m-[0m[0m must_run                                    = true [90m-> null[0m[0m
+      [31m-[0m[0m name                                        = "ufla-shop-dev-api" [90m-> null[0m[0m
+      [31m-[0m[0m network_data                                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m gateway                   = "172.20.0.1"
+              [31m-[0m[0m global_ipv6_prefix_length = 0
+              [31m-[0m[0m ip_address                = "172.20.0.4"
+              [31m-[0m[0m ip_prefix_length          = 16
+              [31m-[0m[0m mac_address               = "f6:9a:ec:28:ea:1f"
+              [31m-[0m[0m network_name              = "ufla-shop-dev-network"
+                [90m# (2 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m network_mode                                = "bridge" [90m-> null[0m[0m
+      [31m-[0m[0m platform                                    = "linux" [90m-> null[0m[0m
+      [31m-[0m[0m privileged                                  = false [90m-> null[0m[0m
+      [31m-[0m[0m publish_all_ports                           = false [90m-> null[0m[0m
+      [31m-[0m[0m read_only                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m remove_volumes                              = true [90m-> null[0m[0m
+      [31m-[0m[0m restart                                     = "unless-stopped" [90m-> null[0m[0m
+      [31m-[0m[0m rm                                          = false [90m-> null[0m[0m
+      [31m-[0m[0m runtime                                     = "runc" [90m-> null[0m[0m
+      [31m-[0m[0m security_opts                               = [] [90m-> null[0m[0m
+      [31m-[0m[0m shm_size                                    = 64 [90m-> null[0m[0m
+      [31m-[0m[0m start                                       = true [90m-> null[0m[0m
+      [31m-[0m[0m stdin_open                                  = false [90m-> null[0m[0m
+      [31m-[0m[0m stop_timeout                                = 0 [90m-> null[0m[0m
+      [31m-[0m[0m storage_opts                                = {} [90m-> null[0m[0m
+      [31m-[0m[0m sysctls                                     = {} [90m-> null[0m[0m
+      [31m-[0m[0m tmpfs                                       = {} [90m-> null[0m[0m
+      [31m-[0m[0m tty                                         = false [90m-> null[0m[0m
+      [31m-[0m[0m user                                        = "loja" [90m-> null[0m[0m
+      [31m-[0m[0m wait                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m wait_timeout                                = 60 [90m-> null[0m[0m
+      [31m-[0m[0m working_dir                                 = "/app" [90m-> null[0m[0m
+        [90m# (5 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m healthcheck {
+          [31m-[0m[0m interval       = "30s" [90m-> null[0m[0m
+          [31m-[0m[0m retries        = 3 [90m-> null[0m[0m
+          [31m-[0m[0m start_interval = "0s" [90m-> null[0m[0m
+          [31m-[0m[0m start_period   = "5s" [90m-> null[0m[0m
+          [31m-[0m[0m test           = [
+              [31m-[0m[0m "CMD",
+              [31m-[0m[0m "python",
+              [31m-[0m[0m "-c",
+              [31m-[0m[0m "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m timeout        = "3s" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m networks_advanced {
+          [31m-[0m[0m aliases        = [
+              [31m-[0m[0m "api",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m driver_opts    = [] [90m-> null[0m[0m
+          [31m-[0m[0m gw_priority    = 0 [90m-> null[0m[0m
+          [31m-[0m[0m link_local_ips = [] [90m-> null[0m[0m
+          [31m-[0m[0m name           = "ufla-shop-dev-network" [90m-> null[0m[0m
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m ports {
+          [31m-[0m[0m external = 8080 [90m-> null[0m[0m
+          [31m-[0m[0m internal = 8000 [90m-> null[0m[0m
+          [31m-[0m[0m ip       = "127.0.0.1" [90m-> null[0m[0m
+          [31m-[0m[0m protocol = "tcp" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # module.application.docker_image.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "docker_image" "this" {
+      [31m-[0m[0m id           = "sha256:da698888c37581595bf3478abf1355925c8225f42495cca0e1ee6299b83c0e37ghcr.io/veronicarsfranca/ufla-shop:1.0.0" [90m-> null[0m[0m
+      [31m-[0m[0m image_id     = "sha256:da698888c37581595bf3478abf1355925c8225f42495cca0e1ee6299b83c0e37" [90m-> null[0m[0m
+      [31m-[0m[0m keep_locally = true [90m-> null[0m[0m
+      [31m-[0m[0m name         = "ghcr.io/veronicarsfranca/ufla-shop:1.0.0" [90m-> null[0m[0m
+      [31m-[0m[0m repo_digest  = "ghcr.io/veronicarsfranca/ufla-shop@sha256:da698888c37581595bf3478abf1355925c8225f42495cca0e1ee6299b83c0e37" [90m-> null[0m[0m
+    }
+
+[1m  # module.cache.docker_container.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "docker_container" "this" {
+      [31m-[0m[0m attach                                      = false [90m-> null[0m[0m
+      [31m-[0m[0m command                                     = [
+          [31m-[0m[0m "redis-server",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m container_read_refresh_timeout_milliseconds = 15000 [90m-> null[0m[0m
+      [31m-[0m[0m cpu_shares                                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m device_cgroup_rules                         = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns                                         = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns_opts                                    = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns_search                                  = [] [90m-> null[0m[0m
+      [31m-[0m[0m entrypoint                                  = [
+          [31m-[0m[0m "docker-entrypoint.sh",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m env                                         = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m group_add                                   = [] [90m-> null[0m[0m
+      [31m-[0m[0m hostname                                    = "9717762359b9" [90m-> null[0m[0m
+      [31m-[0m[0m id                                          = "9717762359b94cdf96d4ad2ec9d60a2081ccc87cdd65b518c89888ed2a026bb5" [90m-> null[0m[0m
+      [31m-[0m[0m image                                       = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" [90m-> null[0m[0m
+      [31m-[0m[0m init                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m ipc_mode                                    = "private" [90m-> null[0m[0m
+      [31m-[0m[0m log_driver                                  = "local" [90m-> null[0m[0m
+      [31m-[0m[0m log_opts                                    = {} [90m-> null[0m[0m
+      [31m-[0m[0m logs                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m max_retry_count                             = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory                                      = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory_reservation                          = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory_swap                                 = 0 [90m-> null[0m[0m
+      [31m-[0m[0m must_run                                    = true [90m-> null[0m[0m
+      [31m-[0m[0m name                                        = "ufla-shop-dev-cache" [90m-> null[0m[0m
+      [31m-[0m[0m network_data                                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m gateway                   = "172.20.0.1"
+              [31m-[0m[0m global_ipv6_prefix_length = 0
+              [31m-[0m[0m ip_address                = "172.20.0.3"
+              [31m-[0m[0m ip_prefix_length          = 16
+              [31m-[0m[0m mac_address               = "ce:40:76:e9:ee:89"
+              [31m-[0m[0m network_name              = "ufla-shop-dev-network"
+                [90m# (2 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m network_mode                                = "bridge" [90m-> null[0m[0m
+      [31m-[0m[0m platform                                    = "linux" [90m-> null[0m[0m
+      [31m-[0m[0m privileged                                  = false [90m-> null[0m[0m
+      [31m-[0m[0m publish_all_ports                           = false [90m-> null[0m[0m
+      [31m-[0m[0m read_only                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m remove_volumes                              = true [90m-> null[0m[0m
+      [31m-[0m[0m restart                                     = "unless-stopped" [90m-> null[0m[0m
+      [31m-[0m[0m rm                                          = false [90m-> null[0m[0m
+      [31m-[0m[0m runtime                                     = "runc" [90m-> null[0m[0m
+      [31m-[0m[0m security_opts                               = [] [90m-> null[0m[0m
+      [31m-[0m[0m shm_size                                    = 64 [90m-> null[0m[0m
+      [31m-[0m[0m start                                       = true [90m-> null[0m[0m
+      [31m-[0m[0m stdin_open                                  = false [90m-> null[0m[0m
+      [31m-[0m[0m stop_timeout                                = 0 [90m-> null[0m[0m
+      [31m-[0m[0m storage_opts                                = {} [90m-> null[0m[0m
+      [31m-[0m[0m sysctls                                     = {} [90m-> null[0m[0m
+      [31m-[0m[0m tmpfs                                       = {} [90m-> null[0m[0m
+      [31m-[0m[0m tty                                         = false [90m-> null[0m[0m
+      [31m-[0m[0m wait                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m wait_timeout                                = 60 [90m-> null[0m[0m
+      [31m-[0m[0m working_dir                                 = "/data" [90m-> null[0m[0m
+        [90m# (6 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m networks_advanced {
+          [31m-[0m[0m aliases        = [
+              [31m-[0m[0m "cache",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m driver_opts    = [] [90m-> null[0m[0m
+          [31m-[0m[0m gw_priority    = 0 [90m-> null[0m[0m
+          [31m-[0m[0m link_local_ips = [] [90m-> null[0m[0m
+          [31m-[0m[0m name           = "ufla-shop-dev-network" [90m-> null[0m[0m
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m ports {
+          [31m-[0m[0m external = 6380 [90m-> null[0m[0m
+          [31m-[0m[0m internal = 6379 [90m-> null[0m[0m
+          [31m-[0m[0m ip       = "127.0.0.1" [90m-> null[0m[0m
+          [31m-[0m[0m protocol = "tcp" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # module.cache.docker_image.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "docker_image" "this" {
+      [31m-[0m[0m id           = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine" [90m-> null[0m[0m
+      [31m-[0m[0m image_id     = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" [90m-> null[0m[0m
+      [31m-[0m[0m keep_locally = true [90m-> null[0m[0m
+      [31m-[0m[0m name         = "redis:7-alpine" [90m-> null[0m[0m
+      [31m-[0m[0m repo_digest  = "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" [90m-> null[0m[0m
+    }
+
+[1m  # module.database.docker_container.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "docker_container" "this" {
+      [31m-[0m[0m attach                                      = false [90m-> null[0m[0m
+      [31m-[0m[0m command                                     = [
+          [31m-[0m[0m "postgres",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m container_read_refresh_timeout_milliseconds = 15000 [90m-> null[0m[0m
+      [31m-[0m[0m cpu_shares                                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m device_cgroup_rules                         = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns                                         = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns_opts                                    = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns_search                                  = [] [90m-> null[0m[0m
+      [31m-[0m[0m entrypoint                                  = [
+          [31m-[0m[0m "docker-entrypoint.sh",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m env                                         = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m group_add                                   = [] [90m-> null[0m[0m
+      [31m-[0m[0m hostname                                    = "c26f2dd30872" [90m-> null[0m[0m
+      [31m-[0m[0m id                                          = "c26f2dd308727882b3b79b195270444d545ee7b8e4efd17a140f1c0790989862" [90m-> null[0m[0m
+      [31m-[0m[0m image                                       = "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d" [90m-> null[0m[0m
+      [31m-[0m[0m init                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m ipc_mode                                    = "private" [90m-> null[0m[0m
+      [31m-[0m[0m log_driver                                  = "local" [90m-> null[0m[0m
+      [31m-[0m[0m log_opts                                    = {} [90m-> null[0m[0m
+      [31m-[0m[0m logs                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m max_retry_count                             = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory                                      = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory_reservation                          = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory_swap                                 = 0 [90m-> null[0m[0m
+      [31m-[0m[0m must_run                                    = true [90m-> null[0m[0m
+      [31m-[0m[0m name                                        = "ufla-shop-dev-db" [90m-> null[0m[0m
+      [31m-[0m[0m network_data                                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m gateway                   = "172.20.0.1"
+              [31m-[0m[0m global_ipv6_prefix_length = 0
+              [31m-[0m[0m ip_address                = "172.20.0.2"
+              [31m-[0m[0m ip_prefix_length          = 16
+              [31m-[0m[0m mac_address               = "aa:83:47:ff:33:b2"
+              [31m-[0m[0m network_name              = "ufla-shop-dev-network"
+                [90m# (2 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m network_mode                                = "bridge" [90m-> null[0m[0m
+      [31m-[0m[0m platform                                    = "linux" [90m-> null[0m[0m
+      [31m-[0m[0m privileged                                  = false [90m-> null[0m[0m
+      [31m-[0m[0m publish_all_ports                           = false [90m-> null[0m[0m
+      [31m-[0m[0m read_only                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m remove_volumes                              = true [90m-> null[0m[0m
+      [31m-[0m[0m restart                                     = "unless-stopped" [90m-> null[0m[0m
+      [31m-[0m[0m rm                                          = false [90m-> null[0m[0m
+      [31m-[0m[0m runtime                                     = "runc" [90m-> null[0m[0m
+      [31m-[0m[0m security_opts                               = [] [90m-> null[0m[0m
+      [31m-[0m[0m shm_size                                    = 64 [90m-> null[0m[0m
+      [31m-[0m[0m start                                       = true [90m-> null[0m[0m
+      [31m-[0m[0m stdin_open                                  = false [90m-> null[0m[0m
+      [31m-[0m[0m stop_signal                                 = "SIGINT" [90m-> null[0m[0m
+      [31m-[0m[0m stop_timeout                                = 0 [90m-> null[0m[0m
+      [31m-[0m[0m storage_opts                                = {} [90m-> null[0m[0m
+      [31m-[0m[0m sysctls                                     = {} [90m-> null[0m[0m
+      [31m-[0m[0m tmpfs                                       = {} [90m-> null[0m[0m
+      [31m-[0m[0m tty                                         = false [90m-> null[0m[0m
+      [31m-[0m[0m wait                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m wait_timeout                                = 60 [90m-> null[0m[0m
+      [31m-[0m[0m working_dir                                 = "/" [90m-> null[0m[0m
+        [90m# (5 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m mounts {
+          [31m-[0m[0m read_only = false [90m-> null[0m[0m
+          [31m-[0m[0m source    = "ufla-shop-dev-postgres-data" [90m-> null[0m[0m
+          [31m-[0m[0m target    = "/var/lib/postgresql/data" [90m-> null[0m[0m
+          [31m-[0m[0m type      = "volume" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m networks_advanced {
+          [31m-[0m[0m aliases        = [
+              [31m-[0m[0m "db",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m driver_opts    = [] [90m-> null[0m[0m
+          [31m-[0m[0m gw_priority    = 0 [90m-> null[0m[0m
+          [31m-[0m[0m link_local_ips = [] [90m-> null[0m[0m
+          [31m-[0m[0m name           = "ufla-shop-dev-network" [90m-> null[0m[0m
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m ports {
+          [31m-[0m[0m external = 5433 [90m-> null[0m[0m
+          [31m-[0m[0m internal = 5432 [90m-> null[0m[0m
+          [31m-[0m[0m ip       = "127.0.0.1" [90m-> null[0m[0m
+          [31m-[0m[0m protocol = "tcp" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # module.database.docker_image.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "docker_image" "this" {
+      [31m-[0m[0m id           = "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine" [90m-> null[0m[0m
+      [31m-[0m[0m image_id     = "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d" [90m-> null[0m[0m
+      [31m-[0m[0m keep_locally = true [90m-> null[0m[0m
+      [31m-[0m[0m name         = "postgres:16-alpine" [90m-> null[0m[0m
+      [31m-[0m[0m repo_digest  = "postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d" [90m-> null[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 0 to change, 8 to destroy.
+
+Changes to Outputs:
+  [31m-[0m[0m app_url            = "http://localhost:8080" [90m-> null[0m[0m
+  [31m-[0m[0m database_url_local = "postgresql://postgres:<senha-local>@localhost:5433/loja" [90m-> null[0m[0m
+  [31m-[0m[0m health_url         = "http://localhost:8080/health" [90m-> null[0m[0m
+  [31m-[0m[0m redis_url_local    = "redis://localhost:6380/0" [90m-> null[0m[0m
+[0m[1mmodule.application.docker_container.this: Destroying... [id=3c247bf53639e3eeb6f053b66be23d5c24057eb118d1f55a55c4453ddebb34f5][0m[0m
+[0m[1mmodule.application.docker_container.this: Destruction complete after 0s[0m
+[0m[1mmodule.application.docker_image.this: Destroying... [id=sha256:da698888c37581595bf3478abf1355925c8225f42495cca0e1ee6299b83c0e37ghcr.io/veronicarsfranca/ufla-shop:1.0.0][0m[0m
+[0m[1mmodule.application.docker_image.this: Destruction complete after 0s[0m
+[0m[1mmodule.database.docker_container.this: Destroying... [id=c26f2dd308727882b3b79b195270444d545ee7b8e4efd17a140f1c0790989862][0m[0m
+[0m[1mmodule.cache.docker_container.this: Destroying... [id=9717762359b94cdf96d4ad2ec9d60a2081ccc87cdd65b518c89888ed2a026bb5][0m[0m
+[0m[1mmodule.cache.docker_container.this: Destruction complete after 0s[0m
+[0m[1mmodule.cache.docker_image.this: Destroying... [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine][0m[0m
+[0m[1mmodule.cache.docker_image.this: Destruction complete after 0s[0m
+[0m[1mmodule.database.docker_container.this: Destruction complete after 1s[0m
+[0m[1mdocker_volume.postgres_data: Destroying... [id=ufla-shop-dev-postgres-data][0m[0m
+[0m[1mmodule.database.docker_image.this: Destroying... [id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine][0m[0m
+[0m[1mdocker_network.app: Destroying... [id=e5058c08131d3a819fc24fdb81f7e7008e243ce7edc5a9620978f857514acf21][0m[0m
+[0m[1mmodule.database.docker_image.this: Destruction complete after 0s[0m
+[0m[1mdocker_volume.postgres_data: Destruction complete after 2s[0m
+[0m[1mdocker_network.app: Destruction complete after 2s[0m
+[0m[1m[32m
+Destroy complete! Resources: 8 destroyed.[0m
