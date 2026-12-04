@@ -4,6 +4,7 @@ metadata:
   name: api
   labels:
     app.kubernetes.io/name: ufla-shop
+    environment: {{ .Release.Namespace | quote }}
 spec:
   type: {{ .Values.service.type }}
   selector:
